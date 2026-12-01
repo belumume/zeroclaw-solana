@@ -108,15 +108,18 @@ MIN_HISTORY_BLOBS = int(os.environ.get("CHECK_IDENT_MIN_HISTORY_BLOBS", "400"))
 # a blob's content cannot change, so if the number of findings in it ever does, a detector
 # was widened and that blob needs re-auditing rather than silently staying cleared.
 ACCEPTED_HISTORY = {
-    "38bf02c6683fb7ed9f90bdae17938aeb1a05c8ca": {
+    "6284c9ff8b7995d1f42edab5751af875a1830e88": {
         "path": "deploy/deploy_shop_page.py",
         "findings": 2,
         "why": (
-            "the account name in a hardcoded Pass CLI path, on ONE line, matched by both "
+            "the 1 Dec 2026 history rewrite replaced the account name with a placeholder in "
+            "this blob (it was 38bf02c6683f); the path shape on ONE line still matches both "
+            "the windows-home and macos-home shapes, though it no longer names an account. "
+            "Originally: the account name in a hardcoded Pass CLI path, matched by both "
             "the windows-home and macos-home shapes. Introduced by 70de5645, removed by "
             "0618d54b ('Derive the Pass CLI path instead of shipping the author's home "
             "directory') -- so the identifier is in history precisely BECAUSE a commit "
-            "took it out of the tree. The sole entry here carrying an account.\n"
+            "took it out of the tree.\n"
             "HAS A REMEDIATION THAT IS NOT A REWRITE, and it is already planned: this blob "
             "is reachable ONLY from submission/demo-human (plus a local stash, which no "
             "clone receives), so deleting that remote branch once winners are announced "
