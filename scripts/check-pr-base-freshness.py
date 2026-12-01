@@ -85,16 +85,16 @@ ZERO = "0" * 40
 # Fixed ancestor pair for the planted controls. Both are ancestors of main, so main's own history
 # keeps them alive and no tag is needed. The selftest ASSERTS the ancestry and the file choice
 # rather than trusting these, and reports control-dead if either stops holding.
-PLANT_OLD = "768d738"
-PLANT_NEW = "8af55c9"
+PLANT_OLD = "d2182d7"
+PLANT_NEW = "e721100"
 
 # Real branches that are BEHIND and revert nothing. They are the over-correction control: the old
 # gate fired on both, and firing on either again means the rewrite has regressed to measuring
 # behind-ness. Kept alive by tags control/base-freshness-register-device and
 # control/base-freshness-pay-page; deleting either tag disarms this control.
 SILENT_CASES = [
-    ("8af55c9", "0e1cf92", "fix/register-device-requires-device-signature"),
-    ("8af55c9", "c4650bb", "fix/pay-page-requires-reference"),
+    ("e721100", "6743acc", "fix/register-device-requires-device-signature"),
+    ("e721100", "d47a4a1", "fix/pay-page-requires-reference"),
     (PLANT_NEW, PLANT_OLD, "an older main tip as head (zero commits of its own)"),
 ]
 

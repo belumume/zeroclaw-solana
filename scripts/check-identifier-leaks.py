@@ -97,7 +97,7 @@ MIN_HISTORY_BLOBS = int(os.environ.get("CHECK_IDENT_MIN_HISTORY_BLOBS", "400"))
 #
 # KEYED ON BLOB SHA, and the alternatives were measured rather than assumed:
 #   - (commit sha, path) rots and mis-counts. The one known exposure is a SINGLE blob that
-#     70de5645 introduced and 0618d54b removed, so a commit key needs two entries for one
+#     453e652a introduced and fb8c216c removed, so a commit key needs two entries for one
 #     thing and neither of them points at the content.
 #   - (blob sha, shape) also needs two entries for that one line, because `windows home`
 #     and `macos home` both match `C:/Users/<acct>/...`. That multiplicity is an artifact of
