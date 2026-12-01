@@ -97,7 +97,7 @@ MIN_HISTORY_BLOBS = int(os.environ.get("CHECK_IDENT_MIN_HISTORY_BLOBS", "400"))
 #
 # KEYED ON BLOB SHA, and the alternatives were measured rather than assumed:
 #   - (commit sha, path) rots and mis-counts. The one known exposure is a SINGLE blob that
-#     70de5645 introduced and 0618d54b removed, so a commit key needs two entries for one
+#     453e652a introduced and fb8c216c removed, so a commit key needs two entries for one
 #     thing and neither of them points at the content.
 #   - (blob sha, shape) also needs two entries for that one line, because `windows home`
 #     and `macos home` both match `C:/Users/<acct>/...`. That multiplicity is an artifact of
@@ -108,19 +108,19 @@ MIN_HISTORY_BLOBS = int(os.environ.get("CHECK_IDENT_MIN_HISTORY_BLOBS", "400"))
 # a blob's content cannot change, so if the number of findings in it ever does, a detector
 # was widened and that blob needs re-auditing rather than silently staying cleared.
 ACCEPTED_HISTORY = {
-    "38bf02c6683fb7ed9f90bdae17938aeb1a05c8ca": {
+    "6284c9ff8b7995d1f42edab5751af875a1830e88": {
         "path": "deploy/deploy_shop_page.py",
         "findings": 2,
         "why": (
-            "the account name in a hardcoded Pass CLI path, on ONE line, matched by both "
-            "the windows-home and macos-home shapes. Introduced by 70de5645, removed by "
-            "0618d54b ('Derive the Pass CLI path instead of shipping the author's home "
-            "directory') -- so the identifier is in history precisely BECAUSE a commit "
-            "took it out of the tree. The sole entry here carrying an account.\n"
-            "HAS A REMEDIATION THAT IS NOT A REWRITE, and it is already planned: this blob "
-            "is reachable ONLY from submission/demo-human (plus a local stash, which no "
-            "clone receives), so deleting that remote branch once winners are announced "
-            "removes it from every future clone. This gate will then report the entry as "
+            "a Pass CLI path on ONE line, matched by both the windows-home and macos-home "
+            "shapes. It named the author's account until the 1 Dec 2026 history rewrite put "
+            "a placeholder in its place (the blob was 38bf02c6683f). Introduced by 453e652, "
+            "removed by fb8c216 ('Derive the Pass CLI path instead of shipping the author's "
+            "home directory') -- so the path is in history precisely BECAUSE a commit took "
+            "it out of the tree.\n"
+            "HAS A REMEDIATION THAT IS NOT A REWRITE: this blob is reachable ONLY from the "
+            "pushed branch wip/stash-2026-09-08, so deleting that branch removes it from "
+            "every future clone. This gate will then report the entry as "
             "no longer reachable and ask for it to be dropped, so the register cannot rot "
             "into a list of exposures that stopped existing."
         ),
