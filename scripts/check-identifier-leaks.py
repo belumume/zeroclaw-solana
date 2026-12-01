@@ -112,18 +112,15 @@ ACCEPTED_HISTORY = {
         "path": "deploy/deploy_shop_page.py",
         "findings": 2,
         "why": (
-            "the 1 Dec 2026 history rewrite replaced the account name with a placeholder in "
-            "this blob (it was 38bf02c6683f); the path shape on ONE line still matches both "
-            "the windows-home and macos-home shapes, though it no longer names an account. "
-            "Originally: the account name in a hardcoded Pass CLI path, matched by both "
-            "the windows-home and macos-home shapes. Introduced by 70de5645, removed by "
-            "0618d54b ('Derive the Pass CLI path instead of shipping the author's home "
-            "directory') -- so the identifier is in history precisely BECAUSE a commit "
-            "took it out of the tree.\n"
-            "HAS A REMEDIATION THAT IS NOT A REWRITE, and it is already planned: this blob "
-            "is reachable ONLY from submission/demo-human (plus a local stash, which no "
-            "clone receives), so deleting that remote branch once winners are announced "
-            "removes it from every future clone. This gate will then report the entry as "
+            "a Pass CLI path on ONE line, matched by both the windows-home and macos-home "
+            "shapes. It named the author's account until the 1 Dec 2026 history rewrite put "
+            "a placeholder in its place (the blob was 38bf02c6683f). Introduced by 453e652, "
+            "removed by fb8c216 ('Derive the Pass CLI path instead of shipping the author's "
+            "home directory') -- so the path is in history precisely BECAUSE a commit took "
+            "it out of the tree.\n"
+            "HAS A REMEDIATION THAT IS NOT A REWRITE: this blob is reachable ONLY from the "
+            "pushed branch wip/stash-2026-09-08, so deleting that branch removes it from "
+            "every future clone. This gate will then report the entry as "
             "no longer reachable and ask for it to be dropped, so the register cannot rot "
             "into a list of exposures that stopped existing."
         ),
