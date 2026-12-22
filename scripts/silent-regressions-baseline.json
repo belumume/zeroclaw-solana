@@ -14,8 +14,8 @@
 
     "applyI18n":      "DELIBERATE. Renamed rather than lost; the page still localises, verified live with ?lang=pt rendering Portuguese.",
     "pollConfirm":    "DELIBERATE. Superseded by awaitConfirmation when confirmTransaction became a getSignatureStatuses poll, because the chosen RPC endpoint answers a browser Origin and the old one 403s it.",
-    "isUsdc":         "DELIBERATE. Replaced by the KNOWN_MINTS allowlist in a738de6, whose subject says so: naming the asset from an allowlist rather than from the mint.",
-    "READ_RPC":       "DELIBERATE. The read/settle RPC constants collapsed to one in 41d0fc3, because the split rested on a premise that was refuted and two constants holding one value drift apart.",
-    "tracked_files":  "DELIBERATE. Local variable removed in 7b3a697 when the last two hardcoded gate scopes were derived from git instead."
+    "isUsdc":         "DELIBERATE. Replaced by the KNOWN_MINTS allowlist in d45bf1f, whose subject says so: naming the asset from an allowlist rather than from the mint.",
+    "READ_RPC":       "DELIBERATE. The read/settle RPC constants collapsed to one in 8cd7ea5, because the split rested on a premise that was refuted and two constants holding one value drift apart.",
+    "tracked_files":  "DELIBERATE. Local variable removed in 7e2fb9e when the last two hardcoded gate scopes were derived from git instead."
   }
 }

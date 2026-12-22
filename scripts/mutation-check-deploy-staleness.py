@@ -36,7 +36,7 @@ CANNOT_CHECK = 2
 # `check_vintage_agreement` now turns red. Pinned so these controls stay offline and stay
 # reproducible after the box is brought current: once it is, the live gate goes green and this
 # commit is still an input on which the detector must demonstrably fire.
-STALE_SHA = "291a317916dc018b88fe8ccad7d315701a1154a1"
+STALE_SHA = "7dbaac77ed71666b4052c409ac7816f032dc6f3c"
 
 
 def git(*args: str) -> str:
