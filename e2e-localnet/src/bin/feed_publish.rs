@@ -16,14 +16,13 @@
 //!   FEED_VALUE          i64 reading at scale -2 (e.g. 4190 = 41.90 C)
 //!   FEED_OBSERVED_AT    unix seconds i64
 use borsh::BorshDeserialize;
+use solana_commitment_config::CommitmentConfig;
 use solana_rpc_client::rpc_client::RpcClient;
-use solana_sdk::commitment_config::CommitmentConfig;
 use solana_sdk::instruction::{AccountMeta, Instruction};
 use solana_sdk::pubkey::Pubkey;
 use solana_sdk::signature::{keypair_from_seed, read_keypair_file, Signer};
-#[allow(deprecated)]
-use solana_sdk::system_instruction;
 use solana_sdk::transaction::Transaction;
+use solana_system_interface::instruction as system_instruction;
 use std::str::FromStr;
 
 #[derive(BorshDeserialize)]
@@ -82,7 +81,7 @@ fn main() {
     // 1. durable nonce account (authority = session), create if missing
     if rpc.get_account(&nonce_kp.pubkey()).is_err() {
         let rent = rpc
-            .get_minimum_balance_for_rent_exemption(solana_sdk::nonce::State::size())
+            .get_minimum_balance_for_rent_exemption(solana_nonce::state::State::size())
             .unwrap();
         let ixs = system_instruction::create_nonce_account(
             &session.pubkey(),
@@ -113,7 +112,7 @@ fn main() {
                 // The device signs its own registration: see `RegisterDevice`.
                 AccountMeta::new_readonly(device, true),
                 AccountMeta::new(session.pubkey(), true),
-                AccountMeta::new_readonly(solana_sdk::system_program::id(), false),
+                AccountMeta::new_readonly(solana_system_interface::program::id(), false),
             ],
             data,
         };

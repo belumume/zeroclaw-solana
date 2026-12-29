@@ -584,9 +584,13 @@ dated survey to a later total would make the count false rather than current. Th
 every project in this ecosystem carries and that no simple bump resolves, because `solana-program`
 pins the version.
 
-"High" reads worse than it is here.
-Both are `rustls-webpki 0.101.7` in the two end-to-end harnesses, and those same lockfiles already
-resolve `rustls-webpki 0.103.13` as well: the old copy is a duplicate pulled in by an older `rustls`
+On 2026-12-29 the three harnesses moved from `solana-sdk` 2 to 3, whose lockfiles carry patched versions
+of those packages and no longer carry `atty`. `onchain` still locks `rand 0.7.3` through `solana-program` 2,
+which Anchor 0.31 pins.
+
+"High" read worse than it was in that count.
+Both were `rustls-webpki 0.101.7` in the two end-to-end harnesses, and those same lockfiles already
+resolved `rustls-webpki 0.103.13` as well: the old copy was a duplicate pulled in by an older `rustls`
 alongside the patched one, in a graph that never ships. Verified by reading both lockfiles rather
 than by reading the severity label.
 

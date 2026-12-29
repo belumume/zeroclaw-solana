@@ -1317,15 +1317,11 @@ jobs:
     timeout-minutes: 30
     # WHY THIS EXISTS, and it is not about the tests.
     #
-    # `e2e-track-a` and `e2e-localnet` are reproduce paths a stranger is pointed at, and until now
-    # they were built by NOTHING: zero references across every workflow here. A lockfile nothing
-    # builds is a lockfile nothing can verify, and both of them carry the repository's only two HIGH
-    # dependabot alerts (one advisory, `rustls-webpki`, transitive through the Solana toolchain).
-    #
-    # That bump is deliberately deferred: it is semver-incompatible, so `cargo update -p` cannot
-    # reach it, and it cascades through the Solana dependency graph. The reason it CANNOT be done
-    # safely today is precisely that no gate could verify it. This job is that gate, added first, so
-    # whoever performs the bump has something that can tell them it broke.
+    # `e2e-track-a` and `e2e-localnet` are reproduce paths a stranger is pointed at, and before
+    # this job they were built by NOTHING: zero references across every workflow here. A lockfile
+    # nothing builds is a lockfile nothing can verify. This job was added before the harnesses moved
+    # from solana-sdk 2 to 3, so that whoever bumps the Solana crates has something that can tell
+    # them it broke.
     #
     # CHECK RATHER THAN TEST. Running these needs a local validator; COMPILING them does not. The
     # question a bump makes urgent is whether the graph still resolves and the code still builds,

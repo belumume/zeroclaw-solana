@@ -14,14 +14,13 @@
 
 #![allow(dead_code, clippy::needless_range_loop)]
 use borsh::BorshDeserialize;
+use solana_commitment_config::CommitmentConfig;
 use solana_rpc_client::rpc_client::RpcClient;
-use solana_sdk::commitment_config::CommitmentConfig;
 use solana_sdk::instruction::{AccountMeta, Instruction};
 use solana_sdk::pubkey::Pubkey;
 use solana_sdk::signature::{keypair_from_seed, Keypair, Signer};
-#[allow(deprecated)]
-use solana_sdk::system_instruction;
 use solana_sdk::transaction::Transaction;
+use solana_system_interface::instruction as system_instruction;
 use std::str::FromStr;
 
 const RPC_URL: &str = "http://127.0.0.1:8899";
@@ -105,7 +104,7 @@ fn main() {
     // --- durable nonce account (authority = session) ---
     let nonce = Keypair::new();
     let rent = rpc
-        .get_minimum_balance_for_rent_exemption(solana_sdk::nonce::State::size())
+        .get_minimum_balance_for_rent_exemption(solana_nonce::state::State::size())
         .unwrap();
     let ix = system_instruction::create_nonce_account(
         &session.pubkey(),
@@ -128,7 +127,7 @@ fn main() {
             // The device signs its own registration: see `RegisterDevice`.
             AccountMeta::new_readonly(device, true),
             AccountMeta::new(admin.pubkey(), true),
-            AccountMeta::new_readonly(solana_sdk::system_program::id(), false),
+            AccountMeta::new_readonly(solana_system_interface::program::id(), false),
         ],
         data: reg_data,
     };
@@ -142,7 +141,7 @@ fn main() {
             AccountMeta::new(feed_pda, false),
             AccountMeta::new_readonly(device, false),
             AccountMeta::new(admin.pubkey(), true),
-            AccountMeta::new_readonly(solana_sdk::system_program::id(), false),
+            AccountMeta::new_readonly(solana_system_interface::program::id(), false),
         ],
         // FRU keeps program_id and data byte-identical to the real
         // instruction, so the signer bit is the only variable between the two.

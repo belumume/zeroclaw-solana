@@ -512,7 +512,7 @@ fn main() {
         "differential-fuzz: {} seeds, {iterations} iterations, rng seed 0x{seed:016X}",
         population.len()
     );
-    println!("oracle: solana-sdk 2.1 bincode deserialization of VersionedTransaction\n");
+    println!("oracle: solana-sdk 3 bincode deserialization of VersionedTransaction\n");
 
     let mut findings: Vec<(Divergence, Vec<u8>)> = Vec::new();
     let mut expected_hits = 0usize;
