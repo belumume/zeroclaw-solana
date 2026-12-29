@@ -334,8 +334,8 @@ def check(root: pathlib.Path, provider) -> tuple[int, list[str]]:
     # expansion when an unattributed figure is not covered by the partial union. A crate
     # that cannot build is therefore built TWICE, each attempt bounded only by run_suite's
     # 3600s timeout, and it is reported twice for the same reason. That is not theoretical
-    # here: this project's own Windows host cannot build the e2e crates or differential-fuzz
-    # through openssl-sys. Two 3600s attempts is most of the 90-minute ceiling on the CI job
+    # here: on solana-sdk 2 this project's own Windows host could not build the e2e crates or
+    # differential-fuzz, because of openssl-sys. Two 3600s attempts is most of the 90-minute ceiling on the CI job
     # whose whole point is to fail by NAMING the wrong figure rather than by timing out.
     attempted: set[str] = set()
 
@@ -386,8 +386,8 @@ def check(root: pathlib.Path, provider) -> tuple[int, list[str]]:
     # the whole unattributed class, and costs the rest of the run nothing.
     #
     # This is what lets the gate be useful on a host that cannot build every crate. Measured:
-    # on this project's Windows host `differential-fuzz` and the e2e crates pull `openssl-sys`
-    # through `solana-sdk`, which MinGW cannot satisfy, so a rule that voided the run on any
+    # on this project's Windows host `differential-fuzz` and the e2e crates pulled `openssl-sys`
+    # through `solana-sdk` 2, which MinGW could not satisfy, so a rule that voided the run on any
     # broken crate would make the gate permanently CANNOT_CHECK off the runner.
     union_complete = not broken and set(known) <= set(measured)
 
@@ -784,8 +784,8 @@ def selftest() -> int:
     # keyed on `measured` does not exclude it and the full expansion ATTEMPTS IT AGAIN. Each
     # attempt is bounded only by run_suite's 3600s timeout, and two of those is most of the
     # 90-minute ceiling on the CI job whose whole purpose is to fail by NAMING the wrong
-    # figure rather than by timing out. Not theoretical here: this host cannot build the e2e
-    # crates or differential-fuzz through openssl-sys. Asserted on the CALLS, because the
+    # figure rather than by timing out. Not theoretical here: on solana-sdk 2 the Windows
+    # host could not build the e2e crates or differential-fuzz (openssl-sys). Asserted on the CALLS, because the
     # verdict is identical whether the crate was attempted once or twice.
     twice: list[str] = []
 

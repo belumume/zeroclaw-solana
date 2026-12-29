@@ -1297,10 +1297,10 @@ jobs:
       # It belongs in ci.yml rather than proof-check.yml because it is offline and
       # deterministic, which is this file's stated contract: no RPC, no devnet, no secrets.
       #
-      # It does NOT build on Windows/MinGW without OpenSSL: `solana-sdk` pulls
-      # solana-precompiles -> solana-secp256r1-program -> openssl-sys, and
-      # `default-features = false` does not shed it (measured). That is a platform
-      # requirement rather than a defect, and it is why the write-up now names the platform.
+      # On solana-sdk 2 it did NOT build on Windows/MinGW without OpenSSL: the SDK pulled
+      # solana-precompiles -> solana-secp256r1-program -> openssl-sys (measured). solana-sdk 3
+      # no longer brings openssl-sys in, and nobody has tried the Windows build since, so the
+      # write-up still names the platforms it is known to run on.
       # ONE step, not two. There is no `--self-test` flag; I wrote one into this job from the
       # write-up's prose and the source refuted it. `main.rs:478` reads argv[1] as the
       # iteration count and argv[2] as the RNG seed, and the self-test runs UNCONDITIONALLY at
@@ -1317,26 +1317,21 @@ jobs:
     timeout-minutes: 30
     # WHY THIS EXISTS, and it is not about the tests.
     #
-    # `e2e-track-a` and `e2e-localnet` are reproduce paths a stranger is pointed at, and until now
-    # they were built by NOTHING: zero references across every workflow here. A lockfile nothing
-    # builds is a lockfile nothing can verify, and both of them carry the repository's only two HIGH
-    # dependabot alerts (one advisory, `rustls-webpki`, transitive through the Solana toolchain).
-    #
-    # That bump is deliberately deferred: it is semver-incompatible, so `cargo update -p` cannot
-    # reach it, and it cascades through the Solana dependency graph. The reason it CANNOT be done
-    # safely today is precisely that no gate could verify it. This job is that gate, added first, so
-    # whoever performs the bump has something that can tell them it broke.
+    # `e2e-track-a` and `e2e-localnet` are reproduce paths a stranger is pointed at, and before
+    # this job they were built by NOTHING: zero references across every workflow here. A lockfile
+    # nothing builds is a lockfile nothing can verify. This job was added before the harnesses moved
+    # from solana-sdk 2 to 3, so that whoever bumps the Solana crates has something that can tell
+    # them it broke.
     #
     # CHECK RATHER THAN TEST. Running these needs a local validator; COMPILING them does not. The
     # question a bump makes urgent is whether the graph still resolves and the code still builds,
     # and `cargo check --locked` answers exactly that. `--locked` is the point: it fails if the
     # lockfile would need to change, so a silent resolution drift cannot pass.
     #
-    # NOT RUNNABLE ON THIS PROJECT'S WINDOWS HOST, which is why it has to live here. `solana-sdk`
-    # pulls `solana-precompiles` -> `solana-secp256r1-program` -> `openssl-sys`, and on MinGW that
-    # needs OpenSSL development headers the host does not carry: measured, 74s to that failure. The
-    # same constraint is already recorded for the differential fuzzer above. ubuntu-latest ships
-    # `libssl-dev`, so the runner is the only place the question can actually be answered.
+    # IT LIVES HERE because on solana-sdk 2 it could not run on this project's Windows host: the SDK
+    # pulled `solana-precompiles` -> `solana-secp256r1-program` -> `openssl-sys`, and MinGW lacked the
+    # OpenSSL headers (measured, 74s to that failure). solana-sdk 3 no longer brings `openssl-sys`
+    # in. The Windows build has not been tried since, so the runner is where the answer is known.
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: dtolnay/rust-toolchain@4360b52568e2003a75bf9bc1d59f33a8e3fc893c # stable
